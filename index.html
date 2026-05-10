@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+    <head>
+        <!-- Padrão de caracteres -->
+        <meta charset="UTF-8">
+        <!-- Meta tag para responsividade - adapta o site a diferentes tamanhos de tela -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!-- Metadados de descrição do site - importante para mecanismos de busca -->
+        <meta name="description" content="Portfólio de apresentação profissional.">
+        <!-- Comando de vinculação do CSS -->
+        <link rel="stylesheet" href="style.css">
+        <!-- Título visível na aba do navegador -->
+        <title> Vitória Corazza </title>
+    </head>
+
+    <body>
+        <!-- Efeito visual de iluminação de fundo que percorre todo o site -->
+        <div class="iluminacao"> </div>
+        <!-- Criação do cabeçalho / menu de navegação-->
+        <header> 
+             <!-- Menu de navegação com links internos que direcionam para as seções da página -->
+            <nav class="navegacao"> 
+
+                <ul class="menu"> 
+                    <li> 
+                        <a href="#inicio" class="menu-link">Início</a>
+                    </li>
+                    <li>
+                        <a href="#sobre" class="menu-link">Sobre mim</a>
+                    </li>
+                    <li>
+                        <a href="#formacao" class="menu-link">Formação</a>
+                    </li>
+                    <li>
+                        <a href="#portfolio" class="menu-link">Portfólio</a>
+                    </li>
+                    <li>
+                        <a href="#contato" class="menu-link">Contato</a>
+                    </li>
+                </ul>
+
+            </nav>
+
+        </header>
+        <!-- Conteúdo principal do site -->
+        <main>
+            <!-- Seção de apresentação -->
+            <section id="inicio" class="inicio">
+                <!-- Foto de perfil com descrição alternativa para acessibilidade -->
+                <img src="./img/perfil.jpg" alt="Foto de Vitória Corazza" class="foto-perfil"> <br>
+                <h1> Vitória Corazza </h1>
+                <p class="inicio-subtitulo"> Graduanda em ADS </p>
+
+            </section>
+             <!-- Seção Sobre Mim - informações pessoais e hobbies -->
+            <section id="sobre" class="section">
+
+                <h2 class="titulo">Sobre mim</h2>
+                <div class="caixa">
+
+                    <p class="paragrafo">
+                    Olá! Meu nome é Vitória Corazza Passos, tenho 25 anos e estou em transição de carreira para a 
+                    área de tecnologia. Cursei os dois primeiros anos de Psicologia e trabalho num Centro de Referência 
+                    de Assistência Social (CRAS).
+                    Atualmente moro em Boituva, interior de São Paulo. <br>
+                    </p>
+
+                    <p class="paragrafo">
+                    Nos meus momentos livres, gosto de jogar videogames, assistir filmes de terror 
+                    e ouvir músicas, nos mais variados idiomas. Gosto muito de assistir vídeos sobre montagem de computadores, 
+                    tenho interesse por hardware. Sou uma pessoa curiosa, detalhista e que adora aprender coisas novas.
+                    </p>
+
+                </div>
+
+            </section>
+            <!-- Seção Formação - cursos, idiomas e histórico educacional -->
+            <section id="formacao" class="section">
+
+                <h2 class="titulo">Formação</h2>
+                <div class="caixa">
+
+                    <p class="paragrafo">
+                    <strong>Graduação em Análise e Desenvolvimento de Sistemas</strong> <br>
+                    Centro Universitário Internacional - UNINTER <br>
+                    Em andamento — Previsão de conclusão: abril de 2027 <br>
+                    </p>
+
+                    <p class="paragrafo">
+                    <strong>Graduação em Psicologia</strong> <br>
+                    Faculdade de Ensino Superior Santa Bárbara - FAESB <br>
+                    De 2022 a 2023 (Interrompido) <br>
+                    </p>
+
+                    <p class="paragrafo">
+                    <strong>Idiomas:</strong> <br>
+                    • Português brasileiro: Nativo <br>
+                    • Inglês: Intermediário (leitura e escrita) <br>
+                    • Espanhol: Básico <br>
+                    • Alemão: Básico
+                    </p>
+
+                </div>
+
+            </section>
+            <!-- Seção Portfólio - projetos desenvolvidos -->
+            <section id="portfolio" class="section">
+
+                <h2 class="titulo">Portfólio</h2>
+                <!-- Container em grid para organizar os cards lado a lado -->
+                <div class="portfolio-caixa">
+
+                    <!--Projeto 1 do portfolio: Site de estudo de aula prática -->
+                    <article class="portfolio-card">
+                        <!-- Imagem de preview do projeto -->
+                        <img src="./img/tecnologica.png" alt="TecnoLógica" class="portfolio-imagem">
+                        <h3 class="portfolio-info"> TecnoLógica </h3>
+                        <p class="portfolio-paragrafo">
+                            Site desenvolvido durante as aulas da faculdade Uninter, com o objetivo de estudar e praticar a estruturação de páginas web utilizando HTML e CSS. O projeto apresenta uma navegação intuitiva e design responsivo, aplicando os conceitos fundamentais de desenvolvimento front-end aprendidos ao longo do curso de Análise e Desenvolvimento de Sistemas.
+                        </p>
+                         <!-- Link externo para acessar o projeto - target="_blank" abre em nova aba -->
+                        <a href="https://vitoriacorazza.github.io/projeto-tecnologica-uninter/" target="_blank" class="portfolio-link"><strong>Ver Projeto</strong></a> 
+
+                    </article>
+                    <!--Projeto 2 do portfolio: Site voltado para a sustentabilidade-->
+                     <article class="portfolio-card">
+                        <!-- Imagem ilustrativa do projeto -->
+                        <img src="./img/sustentabilidade.png" alt="Projeto Sustentável" class="portfolio-imagem">
+                        <h3 class="portfolio-info"> Projeto Sustentável </h3>
+                        <p class="portfolio-paragrafo">
+                            Site em desenvolvimento para a Atividade Extensionista da faculdade Uninter. Tem como objetivo facilitar o encontro de EcoPontos no município de Boituva - SP, promovendo a sustentabilidade, o descarte adequado para cada tipo de lixo e a reciclagem, de acordo com os Objetivos de Desenvolvimento Sustentável da ONU.
+                        </p> <br>
+                        <!-- Tag <em> indica ênfase ("itálico"), para sinalizar que o projeto ainda está em desenvolvimento -->
+                        <p class="portfolio-dev"> <em>Em desenvolvimento.</em> </p>
+
+                     </article>
+
+                </div>
+
+            </section>
+            <!--Seção Contato - formulário com validação JavaScript-->
+            <section id="contato" class="section">
+
+                <h2 class="titulo">Entre em contato</h2>
+                <!-- Formulário com id para manipulação via JavaScript -->
+                <form id="formulario" class="contato-formulario">
+
+                    <div class="form">
+                        <!-- Campo de texto para o nome do usuário -->
+                        <input id="nome" placeholder="Nome" class="form-campo"> <br>
+                        <!-- Span reservado para exibição de mensagens de erro de validação -->
+                        <span class="erro" id="erro-nome"></span>
+                    </div>
+
+                     <div class="form">
+                        <!-- Campo do tipo e-mail para validação nativa do navegador -->
+                        <input id="email" type="email" placeholder="E-mail" class="form-campo"> <br>
+                        <span class="erro" id="erro-email"></span>
+                    </div>
+
+                    <div class="form">
+                         <!-- Área de texto para mensagens mais longas - redimensionamento bloqueado com uso do CSS -->
+                        <textarea id="mensagem" placeholder="Digite sua mensagem" class="form-campo"></textarea>
+                        <span class="erro" id="erro-mensagem"></span> 
+                    </div>
+                     <!-- Botão de envio que aciona a validação JavaScript -->
+                    <button type="submit" class="form-botao">ENVIAR MENSAGEM</button>
+
+                </form>
+
+            </section>
+        <!-- Link para o arquivo JavaScript externo - posicionado ao final do body para carregar após o HTML -->
+        <script src="script.js"></script> 
+
+        </main>
+
+        <!-- Rodapé do site -->
+        <footer>
+             <!-- Copyright com ano atual e nome -->
+            <p>&copy; 2026 Vitória Corazza Passos. Todos os direitos reservados.</p>
+             <!-- Link externo para o GitHub pessoal -->
+            <a href="https://github.com/vitoriacorazza" target="_blank"> <em>Acesse meu perfil no GitHub</em></a>
+
+        </footer>
+
+    </body>
+
+</html>

@@ -1,0 +1,337 @@
+/* Link de importação das fontes utilizadas no site */
+/* Cinzel: fonte serifada para títulos (elegante e impactante) */
+/* Space Grotesk: fonte sem serifa para corpo do texto (moderna e legível) */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap');
+
+/* FORMATAÇÃO GERAL */
+/* Reset CSS: remove margens e paddings padrão e define box-sizing para todos os elementos */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth; /* Desliza a página suavemente para baixo ao clicar na seção desejada no menu. */
+}
+
+
+/* Declaração de variáveis CSS para padronização de cores em todo o site */
+:root {
+  --primaria:#f01c2a;      /* Vermelho vibrante e quente */
+  --secundaria: #9e0922;    /*  Vermelho sangue - para detalhes, bordas de cards */
+  --escuro: #181818;        /* Cinza quase preto - fundo principal do site */
+  --maisEscuro: #0b0a0a;    /* Off-black profundo */
+  --claro: #E8E2E4;         /* Cinza rosado claro - para texto corrido sobre fundos escuros */
+  --vidro: rgba(26, 26, 28, 0.80); /* Vidro escuro com transparência - para navbar e cards */
+
+  /*
+  ****** A escolha de cores foi feita pensando em transmitir minha personalidade mas ainda mantendo o profissionalismo, 
+  já que se trata do meu portfólio e apresentação pessoal. O mesmo se aplica à escolha das fontes Space Grotesk para
+  o corpo do site e Cinzel para os títulos. ******
+  */
+}
+
+/* Estilização base do corpo da página */
+body {
+    background-color: var(--escuro);
+    color: var(--claro)
+}
+
+/* Barra de navegação fixa no topo */
+.navegacao {
+    position:fixed;
+    top: 0;
+    background: var(--vidro);
+    width: 100%;
+    z-index: 100;
+    padding: 1.5rem;
+}
+
+/* Lista de itens do menu em linha horizontal */
+.menu {
+    display: flex;
+    list-style: none;
+    gap: 3rem;
+    justify-content: center;
+}
+
+/* Links do menu de navegação */
+.menu-link {
+    text-decoration: none;
+    color:var(--claro);
+    font-weight: 500;
+    font-family: 'Cinzel', serif;
+    position: relative; /* Necessário para posicionar o pseudo-elemento ::after */
+    padding: 0.5rem 0;
+}
+
+/* Efeito de sublinhado animado nos links do menu */
+.menu-link::after {
+    content: '';
+    height: 2px;
+    width: 0;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(90deg, var(--primaria), var(--secundaria)); /* Gradiente da cor primária para secundária */
+    transition: width 0.5s ease;  
+}
+
+/* Expande a linha ao passar o mouse */
+.menu-link:hover::after {
+    width: 100%;
+}
+
+/* Título principal do site */
+h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    margin: 20px;
+}
+
+/* Subtítulos das seções e cards */
+h2, h3 {
+    font-family: 'Cinzel', serif;
+}
+
+/* Foto de perfil circular com sombra vermelha */
+.foto-perfil {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    box-sizing: 5px solid var(--vidro);
+    box-shadow: 2px -2px 17px 11px rgba(158,9,34,1);
+     /* A box shadow acima foi feita utilizando o site https://www.cssmatic.com/box-shadow.
+    Este site permite que você configure a box shadow conforme quiser e gera o código para ser colado no código CSS. */
+}
+
+/* Seção inicial - ocupa 100% da altura da tela */
+.inicio {
+    min-height: 100vh; /* Garante que a seção ocupe pelo menos toda a altura visível */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Estes comandos acima permitem que centralize o conteúdo, tanto horizontalmente quanto verticalmente. */
+    flex-direction: column; /* Alinha os conteúdos em forma de coluna (um abaixo do outro). */
+}
+
+/* Subtítulo abaixo do nome na seção inicial */
+.inicio-subtitulo {
+    font-size: 1.2rem;
+}
+
+/* Espaçamento padrão para todas as seções */
+.section {
+    padding: 6rem 2rem;
+
+}
+
+/* Título de cada seção */
+.titulo {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Caixa estilizada para conteúdo */
+.caixa {
+    padding: 2rem;
+    max-width: 800px; /* Limita a largura para melhor leitura */
+    margin: 0 auto; /* Zera as margens acima e abaixo e centraliza horizontalmente.*/
+    border-radius: 16px; /* Bordas arredondadas */
+    border: 5px solid var(--vidro);
+    background:  rgba(37, 35, 35, 0.664);
+    backdrop-filter: blur(10px);
+    box-shadow: 2px -2px 13px 7px rgba(77, 75, 75, 0.842);
+}
+
+/* Parágrafos dentro das caixas de conteúdo */
+.paragrafo {
+    text-align: justify;
+    font-size: 1.1rem;
+    margin-bottom: 20px;        /* Espaço entre parágrafos */
+    line-height: 1.6;           /* Espaçamento entre linhas para melhor leitura */
+}
+
+/* Container dos cards do portfólio usando grid layout */
+.portfolio-caixa {
+    display: grid; /* Transforma a div que agrupa os cards em um grid layout*/
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Cria colunas automáticas que se ajustam à tela, 
+    com mínimo de 300px e preenchendo o espaço restante igualmente */
+    gap: 3rem;
+    max-width: 1200px;
+    margin: auto; /* Centraliza o container */
+}
+
+/* Card individual do portfólio */
+.portfolio-card {
+    background:  rgba(37, 35, 35, 0.664);
+    backdrop-filter: blur(10px); /* Efeito vidro */
+    border-radius: 16px;
+    overflow: hidden; /* Esconde a "sobra" da imagem que passa para fora da borda. Serve para que ela fique arredondada,
+    de acordo com as medidas determinadas. */
+    backdrop-filter: blur(10px);
+    box-shadow: 2px -2px 13px 7px rgba(77, 75, 75, 0.842);
+    transition: all 0.5s ease; /* Transição suave para o efeito hover */
+}
+
+/* Efeito hover nos cards - elevação e sombra vermelha */
+.portfolio-card:hover {
+    box-shadow: 2px -2px 17px 11px rgba(158,9,34,1); /* Sombra vermelha ao passar o mouse */
+    transform: translateY(-10px) scale(1.03); /* Eleva o card e aumenta ligeiramente */
+
+}
+
+/* Imagem de preview dentro do card */
+.portfolio-imagem {
+    height: 200px;
+    width: 100%;
+    object-fit: cover; /* Indica que a imagem deve cobrir todo o espaço respeitando os tamanhos determinados.
+     Corta a imagem proporcionalmente sem distorcer. */
+}
+
+/* Título do projeto dentro do card */
+.portfolio-info {
+    text-align: center;
+    font-size: 25px;
+    margin-top: 10px;
+}
+
+/* Descrição do projeto dentro do card */
+.portfolio-paragrafo {
+    text-align: justify;
+    padding: 20px;
+}
+
+/* Texto "Em desenvolvimento" centralizado */
+.portfolio-dev {
+    text-align: center;
+    padding: 20px;
+}
+
+/* Link "Ver Projeto" estilizado como botão */
+.portfolio-link {
+    display: block; /* Transforma o link inline em bloco para permitir centralização */
+    text-align: center;
+    padding: 0;
+    color: var(--claro);
+    text-decoration: none;
+    position: relative; /* Para o pseudo-elemento ::after */
+    width: fit-content;
+    margin: 50px auto; 
+    font-weight: 900px;
+    
+}
+
+/* Efeito de sublinhado animado no link "Ver Projeto" (igual ao menu) */
+.portfolio-link::after {
+    content: '';
+    height: 2px;
+    width: 0;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(90deg, var(--primaria), var(--secundaria));
+    transition: width 0.5s ease;
+    
+}
+
+.portfolio-link:hover::after {
+    width: 100%;
+}
+
+
+/* Formulário de contato com efeito vidro */
+.contato-formulario {
+    background:  rgba(37, 35, 35, 0.664);
+    backdrop-filter: blur(10px);
+    margin: 0 auto;
+    max-width: 600px;
+    border: 5px solid var(--vidro);
+    padding: 2rem;
+    box-shadow: 2px -2px 13px 7px rgba(77, 75, 75, 0.842);
+    border-radius: 16px;
+}
+
+/* Campos de entrada do formulário */
+.form-campo {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 8px;
+    color: var(--maisEscuro);
+}
+
+/* Campo de mensagem - área de texto */
+textarea.form-campo {
+    resize: none;
+    height: 150px;
+}
+
+/* Container de cada campo do formulário */
+.form {
+    margin-bottom: 1.5rem;
+    color: var(--claro);
+}
+
+/* Botão de envio do formulário */
+.form-botao {
+    color: var(--claro);
+    background: linear-gradient(45deg, var(--primaria), var(--secundaria)); /* Fundo com gradiente diagonal */
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    border-color: #9e0922;
+    font-weight: bolder;
+    font-size: larger;
+    width: 50%;
+    text-align: center;
+    transition: all 0.5s ease; /* Animação suave no hover */
+    display: block; 
+    margin: 0 auto;  /* Centraliza o botão */
+    height: 10%; 
+
+}
+
+/* Efeito hover no botão de envio */
+.form-botao:hover {
+    box-shadow: 2px -2px 13px 7px rgba(77, 75, 75, 0.842);
+    transform: scale(1.1);
+    cursor: pointer; /* Muda o cursor para mãozinha indicando que é clicável */
+}
+
+/* Efeito de iluminação de fundo fixo em toda a página */
+.iluminacao {
+    position: fixed; /* Fixa o efeito para que não role com a página */
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Garante que o objeto ficará atrás, não atrapalhando outros elementos em tela. */
+    opacity: 0.5;
+    background: 
+    linear-gradient(100deg, color-mix(in srgb, var(--primaria) 20%, var(--escuro)) 0%, 
+    var(--escuro) 50%, color-mix(in srgb, var(--secundaria) 20%, var(--escuro)) 100%); /* Gradiente que mistura as cores primária 
+    e secundária com o fundo escuro, criando um efeito de iluminação sutil nos cantos da tela. */
+}
+
+/* Rodapé do site */
+footer {
+    text-align: center;
+    padding: 2rem;
+    margin-top: 4rem; /* Espaço entre o conteúdo e o rodapé */
+    border-top: 1px solid rgba(232, 226, 228, 0.1);
+    color: var(--claro);
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* Links do rodapé */
+footer a {
+    text-decoration: none;
+    color: var(--claro);
+    transition: color 0.3s ease; /* Transição suave da cor no hover */
+}
+
+/* Efeito hover nos links do rodapé */
+footer a:hover {
+    color: var(--primaria); /* Muda para a cor de destaque ao passar o mouse */
+}
